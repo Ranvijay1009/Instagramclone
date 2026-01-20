@@ -14,9 +14,9 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
-import { ThemeSwitch } from "../theme-switch";
 import { NotificationSheet } from "../notification-sheet";
 import { CreateDialog } from "../create-dialog";
+import { useUser } from "@/firebase/auth/use-user";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -27,14 +27,12 @@ const navLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { user } = useUser();
   
-  // Hardcoded user for profile link since auth is removed
-  const user = {
-      displayName: 'user1',
-      photoURL: "https://picsum.photos/seed/myuser/100/100"
-  }
+  if (!user) return null;
   
-  const profileIsActive = pathname.startsWith(`/profile/${user.displayName}`);
+  const profileHref = `/profile/${user.displayName}`;
+  const profileIsActive = pathname === profileHref;
 
   const mainNav = navLinks.map(({ name, href, icon: Icon }) => {
     const isActive = pathname === href;
@@ -93,7 +91,7 @@ export function Sidebar() {
                     <span className="hidden lg:inline">Create</span>
                 </div>
             </CreateDialog>
-              <Link href={`/profile/${user.displayName}`}>
+              <Link href={profileHref}>
                   <div
                   className={cn(
                       "flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors",
@@ -101,19 +99,14 @@ export function Sidebar() {
                   )}
                   >
                       <Avatar className="h-6 w-6">
-                          <AvatarImage src={user.photoURL} />
+                          <AvatarImage src={user.photoURL || undefined} />
                           <AvatarFallback>{user.displayName?.[0].toUpperCase()}</AvatarFallback>
                       </Avatar>
                       <span className="hidden lg:inline">Profile</span>
                   </div>
               </Link>
         </nav>
-        <div className="p-3">
-            <div className="flex items-center gap-4 p-3 rounded-lg">
-                <ThemeSwitch />
-                <span className="hidden lg:inline">Theme</span>
-            </div>
-        </div>
+        {/* More Menu can be added here at the bottom */}
       </div>
     </aside>
   );

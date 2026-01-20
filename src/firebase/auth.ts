@@ -1,21 +1,38 @@
-// All authentication logic has been removed as requested.
+"use client";
+
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  updateProfile,
+} from "firebase/auth";
+import { initializeFirebase } from ".";
+
+const { auth } = initializeFirebase();
+const googleProvider = new GoogleAuthProvider();
 
 export const signUpWithEmail = async (email: string, password: string, displayName: string) => {
-  console.log("Sign up attempted for:", email, displayName);
-  return Promise.resolve();
+  const userCredential = await createUserWithEmailAndPassword(
+    auth,
+    email,
+    password
+  );
+  if (userCredential.user) {
+    await updateProfile(userCredential.user, { displayName });
+  }
+  return userCredential;
 };
 
-export const signInWithEmail = async (email: string, password: string) => {
-  console.log("Sign in attempted for:", email);
-  return Promise.resolve();
+export const signInWithEmail = (email: string, password: string) => {
+  return signInWithEmailAndPassword(auth, email, password);
 };
 
-export const signInWithGoogle = async () => {
-    console.log("Google sign in attempted.");
-    return Promise.resolve();
+export const signInWithGoogle = () => {
+  return signInWithPopup(auth, googleProvider);
 };
 
-export const logout = async () => {
-  console.log("Logout attempted.");
-  return Promise.resolve();
+export const logout = () => {
+  return signOut(auth);
 };
