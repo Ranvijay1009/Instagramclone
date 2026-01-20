@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Home, Search, Clapperboard, User } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -5,17 +7,20 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import { useUser } from "@/firebase";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const { user } = useUser();
+  
+  const user = {
+    displayName: "user",
+    photoURL: "https://picsum.photos/seed/user1/100/100",
+  }
 
   const navLinks = [
     { href: "/", icon: Home },
     { href: "/search", icon: Search },
     { href: "/reels", icon: Clapperboard },
-    { href: `/profile/${user?.displayName || 'user'}`, icon: User },
+    { href: `/profile/${user.displayName}`, icon: User },
   ];
 
   return (
@@ -27,8 +32,8 @@ export function MobileBottomNav() {
             return (
                  <Link href={href} key={href}>
                     <Avatar className={cn("h-7 w-7", isActive && "ring-2 ring-primary")}>
-                        <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/user1/100/100"} />
-                        <AvatarFallback>{user?.displayName?.[0] || 'U'}</AvatarFallback>
+                        <AvatarImage src={user.photoURL} />
+                        <AvatarFallback>{user.displayName?.[0] || 'U'}</AvatarFallback>
                     </Avatar>
                     <span className="sr-only">Profile</span>
                  </Link>

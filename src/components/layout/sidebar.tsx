@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   Home,
@@ -6,7 +8,6 @@ import {
   Send,
   Heart,
   PlusSquare,
-  LogOut,
   Menu,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -23,8 +24,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ThemeToggle } from "../theme-toggle";
 import { NotificationSheet } from "../notification-sheet";
-import { useUser } from "@/firebase";
-import { logout } from "@/firebase/auth";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -35,11 +34,10 @@ const navLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { user } = useUser();
-
-  const handleLogout = async () => {
-    await logout();
-  };
+  const user = {
+    displayName: "user",
+    photoURL: "https://picsum.photos/seed/user1/100/100",
+  }
 
   const mainNav = navLinks.map(({ name, href, icon: Icon }) => {
     const isActive = pathname === href;
@@ -86,7 +84,7 @@ export function Sidebar() {
                 <PlusSquare className="h-6 w-6" />
                 <span className="hidden lg:inline">Create</span>
             </div>
-            <Link href={`/profile/${user?.displayName || 'user'}`}>
+            <Link href={`/profile/${user.displayName}`}>
                 <div
                 className={cn(
                     "flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors",
@@ -94,8 +92,8 @@ export function Sidebar() {
                 )}
                 >
                     <Avatar className="h-6 w-6">
-                        <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/user1/100/100"} />
-                        <AvatarFallback>{user?.displayName?.[0] || 'U'}</AvatarFallback>
+                        <AvatarImage src={user.photoURL} />
+                        <AvatarFallback>{user.displayName?.[0] || 'U'}</AvatarFallback>
                     </Avatar>
                     <span className="hidden lg:inline">Profile</span>
                 </div>
@@ -111,11 +109,6 @@ export function Sidebar() {
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" className="w-56">
               <ThemeToggle />
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                Log out
-              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
