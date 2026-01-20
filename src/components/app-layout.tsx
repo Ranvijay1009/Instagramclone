@@ -4,15 +4,37 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { Sidebar } from "./layout/sidebar";
 import { MobileBottomNav } from "./layout/mobile-bottom-nav";
 import { AppHeader } from "./layout/app-header";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useUser } from "@/firebase/auth/use-user";
+import { useEffect } from "react";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, loading } = useUser();
   const isAuthPage = pathname === "/login" || pathname === "/signup";
 
+  useEffect(() => {
+    if (!loading && !user && !isAuthPage) {
+      router.push('/login');
+    }
+  }, [loading, user, isAuthPage, router]);
+
   if (isAuthPage) {
-    return <div className="flex min-h-screen items-center justify-center p-4 bg-secondary">{children}</div>;
+    if (user) {
+        router.push('/');
+        return null;
+    }
+    return <div className="bg-background">{children}</div>;
+  }
+  
+  if (loading || !user) {
+    return (
+        <div className="flex h-screen w-full items-center justify-center">
+            <p>Loading...</p>
+        </div>
+    )
   }
 
   if (isDesktop) {

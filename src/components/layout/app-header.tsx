@@ -4,7 +4,6 @@ import { Send, PlusSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import { NotificationSheet } from "../notification-sheet";
-import { ThemeSwitch } from "../theme-switch";
 import { CreateDialog } from "../create-dialog";
 
 export function AppHeader() {
@@ -16,7 +15,6 @@ export function AppHeader() {
           <span className="sr-only">Home</span>
         </Link>
         <div className="flex items-center gap-1">
-          <ThemeSwitch />
           <CreateDialog>
             <Button variant="ghost" size="icon">
               <PlusSquare className="h-6 w-6" />

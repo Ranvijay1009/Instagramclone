@@ -10,7 +10,7 @@ import {
   PlusSquare,
   Menu,
 } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "@/components/logo";
@@ -25,6 +25,8 @@ import {
 import { ThemeToggle } from "../theme-toggle";
 import { NotificationSheet } from "../notification-sheet";
 import { CreateDialog } from "../create-dialog";
+import { useUser } from "@/firebase/auth/use-user";
+import { logout } from "@/firebase/auth";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -35,10 +37,13 @@ const navLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const user = {
-    displayName: "user1",
-    photoURL: "https://picsum.photos/seed/user1/100/100",
-  }
+  const router = useRouter();
+  const { user } = useUser();
+
+  const handleLogout = async () => {
+    await logout();
+    router.push("/login");
+  };
 
   const mainNav = navLinks.map(({ name, href, icon: Icon }) => {
     const isActive = pathname === href;
@@ -57,7 +62,7 @@ export function Sidebar() {
     );
   });
   
-  const profileIsActive = pathname.startsWith('/profile');
+  const profileIsActive = user?.displayName && pathname.startsWith(`/profile/${user.displayName}`);
 
   return (
     <aside className="fixed left-0 top-0 h-full w-20 lg:w-64 border-r z-50 bg-background transition-all duration-300 ease-in-out">
@@ -87,20 +92,22 @@ export function Sidebar() {
                     <span className="hidden lg:inline">Create</span>
                 </div>
             </CreateDialog>
-            <Link href={`/profile/${user.displayName}`}>
-                <div
-                className={cn(
-                    "flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors",
-                    profileIsActive && "font-bold"
-                )}
-                >
-                    <Avatar className="h-6 w-6">
-                        <AvatarImage src={user.photoURL} />
-                        <AvatarFallback>{user.displayName?.[0] || 'U'}</AvatarFallback>
-                    </Avatar>
-                    <span className="hidden lg:inline">Profile</span>
-                </div>
-            </Link>
+            {user && user.displayName && (
+              <Link href={`/profile/${user.displayName}`}>
+                  <div
+                  className={cn(
+                      "flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors",
+                      profileIsActive && "font-bold"
+                  )}
+                  >
+                      <Avatar className="h-6 w-6">
+                          <AvatarImage src={user.photoURL || undefined} />
+                          <AvatarFallback>{user.displayName?.[0] || 'U'}</AvatarFallback>
+                      </Avatar>
+                      <span className="hidden lg:inline">Profile</span>
+                  </div>
+              </Link>
+            )}
         </nav>
         <div className="p-3">
           <DropdownMenu>
@@ -112,6 +119,10 @@ export function Sidebar() {
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" className="w-56">
               <ThemeToggle />
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={handleLogout}>
+                Log out
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
