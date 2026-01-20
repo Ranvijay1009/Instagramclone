@@ -42,7 +42,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
 
   if (isAuthPage) {
-    return <div className="flex min-h-screen items-center justify-center p-4 bg-background">{children}</div>;
+    return <div className="flex min-h-screen items-center justify-center p-4 bg-secondary">{children}</div>;
   }
   
   if (loading || !user) {
