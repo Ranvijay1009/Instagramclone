@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ThemeToggle } from "../theme-toggle";
 import { NotificationSheet } from "../notification-sheet";
+import { CreateDialog } from "../create-dialog";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -35,7 +36,7 @@ const navLinks = [
 export function Sidebar() {
   const pathname = usePathname();
   const user = {
-    displayName: "user",
+    displayName: "user1",
     photoURL: "https://picsum.photos/seed/user1/100/100",
   }
 
@@ -80,10 +81,12 @@ export function Sidebar() {
                     <span className="hidden lg:inline">Notifications</span>
                 </div>
             </NotificationSheet>
-             <div className="flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors cursor-pointer">
-                <PlusSquare className="h-6 w-6" />
-                <span className="hidden lg:inline">Create</span>
-            </div>
+            <CreateDialog>
+                <div className="flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors cursor-pointer">
+                    <PlusSquare className="h-6 w-6" />
+                    <span className="hidden lg:inline">Create</span>
+                </div>
+            </CreateDialog>
             <Link href={`/profile/${user.displayName}`}>
                 <div
                 className={cn(

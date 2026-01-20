@@ -12,7 +12,7 @@ export function MobileBottomNav() {
   const pathname = usePathname();
   
   const user = {
-    displayName: "user",
+    displayName: "user1",
     photoURL: "https://picsum.photos/seed/user1/100/100",
   }
 

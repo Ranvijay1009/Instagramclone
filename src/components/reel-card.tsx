@@ -8,6 +8,8 @@ import { Heart, MessageCircle, Send, MoreVertical, Music } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { CommentsSheet } from "./comments-sheet";
+import { ShareSheet } from "./share-sheet";
 
 export function ReelCard({ reel }: { reel: Reel }) {
   const [isLiked, setIsLiked] = useState(false);
@@ -53,15 +55,19 @@ export function ReelCard({ reel }: { reel: Reel }) {
                 </Button>
                 <span className="text-xs font-semibold">{reel.likes.toLocaleString()}</span>
             </div>
-            <div className="flex flex-col items-center gap-1 text-center">
+            <CommentsSheet comments={reel.comments}>
+                <div className="flex flex-col items-center gap-1 text-center cursor-pointer">
+                    <Button variant="ghost" size="icon" className="text-white h-12 w-12">
+                        <MessageCircle className="h-7 w-7" />
+                    </Button>
+                    <span className="text-xs font-semibold">{reel.commentsCount.toLocaleString()}</span>
+                </div>
+            </CommentsSheet>
+            <ShareSheet>
                 <Button variant="ghost" size="icon" className="text-white h-12 w-12">
-                    <MessageCircle className="h-7 w-7" />
+                    <Send className="h-7 w-7" />
                 </Button>
-                <span className="text-xs font-semibold">{reel.commentsCount.toLocaleString()}</span>
-            </div>
-            <Button variant="ghost" size="icon" className="text-white h-12 w-12">
-                <Send className="h-7 w-7" />
-            </Button>
+            </ShareSheet>
              <Button variant="ghost" size="icon" className="text-white h-12 w-12">
                 <MoreVertical className="h-7 w-7" />
             </Button>

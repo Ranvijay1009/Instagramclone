@@ -7,6 +7,13 @@ export type User = {
   name: string;
 };
 
+export type Comment = {
+  id: string;
+  user: User;
+  text: string;
+  createdAt: string;
+};
+
 export type Post = {
   id: string;
   user: User;
@@ -18,6 +25,7 @@ export type Post = {
   createdAt: string;
   isLiked: boolean;
   isBookmarked: boolean;
+  comments: Comment[];
 };
 
 export type Story = {
@@ -35,6 +43,7 @@ export type Reel = {
   likes: number;
   commentsCount: number;
   song: string;
+  comments: Comment[];
 };
 
 export type Notification = {
@@ -73,17 +82,25 @@ const users: User[] = Array.from({ length: 20 }, (_, i) => ({
 
 const posts: Post[] = Array.from({ length: 100 }, (_, i) => {
     const user = users[i % users.length];
+    const comments: Comment[] = Array.from({ length: Math.floor(Math.random() * 15) + 3 }, (_, j) => ({
+        id: `c${i}-${j}`,
+        user: users[Math.floor(Math.random() * users.length)],
+        text: `This is a great comment number ${j+1} on post ${i+1}.`,
+        createdAt: `${Math.floor(Math.random() * 59) + 1}m`
+    }));
+
     return {
         id: `p${i + 1}`,
         user,
         mediaUrl: `https://picsum.photos/seed/post${i + 1}/600/600`,
         mediaType: 'image',
         likes: Math.floor(Math.random() * 5000),
-        commentsCount: Math.floor(Math.random() * 200),
+        commentsCount: comments.length,
         caption: `This is post number ${i + 1}. What a great day! #post`,
         createdAt: `${Math.floor(Math.random() * 23) + 1}h ago`,
         isLiked: Math.random() > 0.5,
         isBookmarked: Math.random() > 0.5,
+        comments,
     }
 });
 
@@ -96,14 +113,22 @@ const stories: Story[] = users.slice(0, 15).map((user, i) => ({
 
 const reels: Reel[] = Array.from({ length: 60 }, (_, i) => {
     const user = users[i % users.length];
+    const comments: Comment[] = Array.from({ length: Math.floor(Math.random() * 10) + 2 }, (_, j) => ({
+        id: `rc${i}-${j}`,
+        user: users[Math.floor(Math.random() * users.length)],
+        text: `Awesome reel! ${j+1}`,
+        createdAt: `${Math.floor(Math.random() * 59) + 1}m`
+    }));
+
     return {
         id: `r${i + 1}`,
         user,
         mediaUrl: `https://picsum.photos/seed/reel${i + 1}/480/854`,
         caption: `Reel #${i + 1}! Check this out.`,
         likes: Math.floor(Math.random() * 20000),
-        commentsCount: Math.floor(Math.random() * 1000),
+        commentsCount: comments.length,
         song: `Some Cool Song - Artist ${i % 10}`,
+        comments,
     }
 });
 

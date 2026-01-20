@@ -9,6 +9,8 @@ import { Heart, MessageCircle, Send, Bookmark, MoreHorizontal } from "lucide-rea
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { CommentsSheet } from "./comments-sheet";
+import { ShareSheet } from "./share-sheet";
 
 export function PostCard({ post }: { post: Post }) {
   const [isLiked, setIsLiked] = useState(post.isLiked);
@@ -73,14 +75,18 @@ export function PostCard({ post }: { post: Post }) {
             <Heart className={cn("h-6 w-6", isLiked && "fill-red-500 text-red-500")} />
             <span className="sr-only">Like</span>
           </Button>
-          <Button variant="ghost" size="icon" className="h-9 w-9">
-            <MessageCircle className="h-6 w-6" />
-            <span className="sr-only">Comment</span>
-          </Button>
-          <Button variant="ghost" size="icon" className="h-9 w-9">
-            <Send className="h-6 w-6" />
-            <span className="sr-only">Share</span>
-          </Button>
+          <CommentsSheet comments={post.comments}>
+            <Button variant="ghost" size="icon" className="h-9 w-9">
+              <MessageCircle className="h-6 w-6" />
+              <span className="sr-only">Comment</span>
+            </Button>
+          </CommentsSheet>
+          <ShareSheet>
+            <Button variant="ghost" size="icon" className="h-9 w-9">
+              <Send className="h-6 w-6" />
+              <span className="sr-only">Share</span>
+            </Button>
+          </ShareSheet>
           <Button variant="ghost" size="icon" className="h-9 w-9 ml-auto -mr-2" onClick={toggleBookmark}>
             <Bookmark className={cn("h-6 w-6", isBookmarked && "fill-foreground")} />
             <span className="sr-only">Bookmark</span>
@@ -97,10 +103,12 @@ export function PostCard({ post }: { post: Post }) {
           </Link>
           {post.caption}
         </p>
-
-        <p className="text-xs text-muted-foreground cursor-pointer">
-          View all {post.commentsCount} comments
-        </p>
+        
+        <CommentsSheet comments={post.comments}>
+            <p className="text-xs text-muted-foreground cursor-pointer">
+                View all {post.commentsCount} comments
+            </p>
+        </CommentsSheet>
       </div>
     </div>
   );
