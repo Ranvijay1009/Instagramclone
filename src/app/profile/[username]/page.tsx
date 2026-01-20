@@ -1,19 +1,16 @@
 "use client";
 
 import { getProfileData } from "@/lib/data";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Grid3x3, Clapperboard, Contact } from "lucide-react";
 
-export default function ProfilePage({
-  params,
-}: {
-  params: { username: string };
-}) {
-  const data = getProfileData(params.username);
+export default function ProfilePage() {
+  const params = useParams();
+  const data = getProfileData(params.username as string);
 
   if (!data) {
     notFound();
