@@ -8,6 +8,8 @@ import {
   Dialog,
   DialogContent,
   DialogHeader,
+  DialogTitle,
+  DialogDescription,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
@@ -54,7 +56,8 @@ export function StoryViewer({
               <AvatarImage src={story.user.avatar} />
               <AvatarFallback>{story.user.username[0]}</AvatarFallback>
             </Avatar>
-            <p className="font-semibold text-sm">{story.user.username}</p>
+            <DialogTitle className="font-semibold text-sm">{story.user.username}</DialogTitle>
+            <DialogDescription className="sr-only">Story by {story.user.username}</DialogDescription>
           </DialogHeader>
         </div>
         
