@@ -8,6 +8,7 @@ import {
   Send,
   Heart,
   PlusSquare,
+  MoreHorizontal,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -16,7 +17,14 @@ import { Logo } from "@/components/logo";
 import { cn } from "@/lib/utils";
 import { NotificationSheet } from "../notification-sheet";
 import { CreateDialog } from "../create-dialog";
-import { useUser } from "@/firebase/auth/use-user";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ThemeToggle } from "../theme-toggle";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -27,11 +35,7 @@ const navLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { user } = useUser();
-  
-  if (!user) return null;
-  
-  const profileHref = `/profile/${user.displayName}`;
+  const profileHref = `/profile/user1`;
   const profileIsActive = pathname === profileHref;
 
   const mainNav = navLinks.map(({ name, href, icon: Icon }) => {
@@ -99,14 +103,29 @@ export function Sidebar() {
                   )}
                   >
                       <Avatar className="h-6 w-6">
-                          <AvatarImage src={user.photoURL || undefined} />
-                          <AvatarFallback>{user.displayName?.[0].toUpperCase()}</AvatarFallback>
+                          <AvatarImage src={"https://picsum.photos/seed/my-user/100/100"} />
+                          <AvatarFallback>U</AvatarFallback>
                       </Avatar>
                       <span className="hidden lg:inline">Profile</span>
                   </div>
               </Link>
         </nav>
-        {/* More Menu can be added here at the bottom */}
+        <div className="mt-auto p-3">
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <div className="flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors cursor-pointer">
+                        <MoreHorizontal className="h-6 w-6" />
+                        <span className="hidden lg:inline">More</span>
+                    </div>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56 mb-2">
+                    <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+                    <DropdownMenuGroup>
+                        <ThemeToggle />
+                    </DropdownMenuGroup>
+                </DropdownMenuContent>
+            </DropdownMenu>
+        </div>
       </div>
     </aside>
   );

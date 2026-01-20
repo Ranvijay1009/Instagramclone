@@ -7,15 +7,10 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import { useUser } from "@/firebase/auth/use-user";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const { user } = useUser();
-
-  if (!user) return null;
-
-  const profileHref = `/profile/${user.displayName}`;
+  const profileHref = `/profile/user1`;
 
   const navLinks = [
     { href: "/", icon: Home },
@@ -36,8 +31,8 @@ export function MobileBottomNav() {
             return (
                  <Link href={href} key={href}>
                     <Avatar className={cn("h-7 w-7", isActive && "ring-2 ring-primary")}>
-                        <AvatarImage src={user.photoURL || undefined} />
-                        <AvatarFallback>{user.displayName?.[0].toUpperCase()}</AvatarFallback>
+                        <AvatarImage src="https://picsum.photos/seed/my-user/100/100" />
+                        <AvatarFallback>U</AvatarFallback>
                     </Avatar>
                     <span className="sr-only">Profile</span>
                  </Link>

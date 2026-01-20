@@ -4,97 +4,27 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Logo } from "@/components/logo";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { signUpWithEmail, signInWithGoogle } from "@/firebase/auth";
-import { useToast } from "@/hooks/use-toast";
-
-const formSchema = z.object({
-  email: z.string().email(),
-  username: z.string().min(3, "Username must be at least 3 characters."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
-});
 
 export default function SignUpPage() {
   const router = useRouter();
-  const { toast } = useToast();
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: "",
-      username: "",
-      password: "",
-    },
-  });
-
-  const handleSignUp = async (values: z.infer<typeof formSchema>) => {
-    try {
-      await signUpWithEmail(values.email, values.password, values.username);
-      router.push("/");
-    } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Sign Up Failed",
-        description: error.message,
-      });
-    }
-  };
-
-  const handleGoogleSignIn = async () => {
-    try {
-        await signInWithGoogle();
-        router.push("/");
-    } catch (error: any) {
-         toast({
-            variant: "destructive",
-            title: "Google Sign-In Failed",
-            description: error.message,
-        });
-    }
+  const handleSignUp = () => {
+    router.push("/");
   };
 
   return (
     <div className="flex flex-col items-center justify-center w-full min-h-screen p-4 bg-background">
       <div className="w-full max-w-sm">
         <div className="w-full rounded-lg border p-8 space-y-6 text-center">
-          <div className="mx-auto my-4">
-            <Logo />
-          </div>
+          <h1 className="text-5xl font-serif tracking-tighter mx-auto my-4">Instagram</h1>
+
           <p className="font-semibold text-muted-foreground">
             Sign up to see photos and videos from your friends.
           </p>
 
-          <Button variant="outline" className="w-full" onClick={handleGoogleSignIn}>
-            <svg className="mr-2 h-4 w-4" viewBox="0 0 48 48">
-              <path
-                fill="#FFC107"
-                d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12 c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24 c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"
-              ></path>
-              <path
-                fill="#FF3D00"
-                d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657 C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"
-              ></path>
-              <path
-                fill="#4CAF50"
-                d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36 c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"
-              ></path>
-              <path
-                fill="#1976D2"
-                d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571 c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"
-              ></path>
-            </svg>
-            Continue with Google
+          <Button variant="outline" className="w-full" onClick={handleSignUp}>
+            <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24"><path fill="currentColor" d="M22.05 12.01c0-.82-.07-1.61-.2-2.38H12.03v4.51h5.62c-.25 1.45-1.01 2.68-2.19 3.53v3.01h3.86c2.26-2.08 3.56-5.17 3.56-8.67zM12.03 24c3.24 0 5.95-1.07 7.93-2.9l-3.86-3.01c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.1-6.73-4.92H1.58v3.1C3.57 21.39 7.55 24 12.03 24zM5.3 14.3c-.18-.54-.28-1.11-.28-1.69s.1-1.15.28-1.69V7.81H1.58C.69 9.63.19 11.75.19 14s.5 4.37 1.39 6.19l3.72-3.09zM12.03 4.98c1.75 0 3.32.61 4.56 1.79l3.43-3.43C17.98 1.19 15.27 0 12.03 0 7.55 0 3.57 2.61 1.58 6.09l3.72 3.09c.95-2.82 3.6-4.92 6.73-4.92z"></path></svg>
+            Log in with Facebook
           </Button>
 
           <div className="flex items-center gap-4">
@@ -102,68 +32,29 @@ export default function SignUpPage() {
             <span className="text-xs text-muted-foreground">OR</span>
             <div className="flex-1 h-px bg-border"></div>
           </div>
-          <Form {...form}>
-            <form
-              onSubmit={form.handleSubmit(handleSignUp)}
-              className="space-y-2 text-left"
-            >
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="sr-only">Email</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Email"
-                        {...field}
-                        className="bg-secondary border-border"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="username"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="sr-only">Username</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Username"
-                        {...field}
-                        className="bg-secondary border-border"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="sr-only">Password</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="password"
-                        placeholder="Password"
-                        {...field}
-                        className="bg-secondary border-border"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" className="w-full !mt-4" disabled={form.formState.isSubmitting}>
-                Sign Up
-              </Button>
-            </form>
-          </Form>
+          
+            <div className="space-y-2 text-left">
+                <Input
+                    placeholder="Mobile Number or Email"
+                    className="bg-secondary border-border"
+                />
+                <Input
+                    placeholder="Full Name"
+                    className="bg-secondary border-border"
+                />
+                 <Input
+                    placeholder="Username"
+                    className="bg-secondary border-border"
+                />
+                <Input
+                    type="password"
+                    placeholder="Password"
+                    className="bg-secondary border-border"
+                />
+                <Button onClick={handleSignUp} className="w-full !mt-4">
+                    Sign Up
+                </Button>
+            </div>
         </div>
         <div className="w-full rounded-lg border p-6 text-center mt-4">
           <p className="text-sm">

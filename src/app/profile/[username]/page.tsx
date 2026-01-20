@@ -1,21 +1,15 @@
 "use client";
 
 import { getProfileData } from "@/lib/data";
-import { notFound, useParams, useRouter } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Grid3x3, Clapperboard, Contact, Settings } from "lucide-react";
-import { useUser } from "@/firebase/auth/use-user";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { logout } from "@/firebase/auth";
 
 export default function ProfilePage() {
   const params = useParams();
-  const router = useRouter();
-  const { user: currentUser } = useUser();
   const username = params.username as string;
   const data = getProfileData(username);
 
@@ -23,13 +17,6 @@ export default function ProfilePage() {
     notFound();
   }
   
-  const isOwnProfile = currentUser?.displayName === username;
-
-  const handleLogout = async () => {
-    await logout();
-    router.push('/login');
-  }
-
   const { user, postsCount, followersCount, followingCount, bio, highlights, userPosts } = data;
 
   return (
@@ -45,32 +32,12 @@ export default function ProfilePage() {
           <div className="flex items-center gap-4">
             <h2 className="text-2xl font-light">{user.username}</h2>
             <div className="flex gap-2">
-              {isOwnProfile ? (
-                 <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                            <Settings className="h-5 w-5" />
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-56">
-                        <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-                        <DropdownMenuGroup>
-                           <ThemeToggle />
-                        </DropdownMenuGroup>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onClick={handleLogout}>
-                            Log Out
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
                 <>
                   <Button size="sm">Follow</Button>
                   <Button size="sm" variant="secondary">
                     Message
                   </Button>
                 </>
-              )}
             </div>
           </div>
           <div className="flex gap-6 text-sm">
