@@ -1,59 +1,21 @@
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  GoogleAuthProvider,
-  signOut,
-  updateProfile,
-} from 'firebase/auth';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
-import { initializeFirebase } from '.';
-
-const { app } = initializeFirebase();
-const auth = getAuth(app);
-const firestore = getFirestore(app);
+// All authentication logic has been removed as requested.
 
 export const signUpWithEmail = async (email: string, password: string, displayName: string) => {
-  const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-  const user = userCredential.user;
-  await updateProfile(user, { displayName });
-
-  // Create user profile in Firestore
-  const userRef = doc(firestore, 'users', user.uid);
-  await setDoc(userRef, {
-    uid: user.uid,
-    email: user.email,
-    username: displayName,
-    name: displayName,
-    avatar: user.photoURL || `https://picsum.photos/seed/${displayName}/100/100`,
-  });
-
-  return user;
+  console.log("Sign up attempted for:", email, displayName);
+  return Promise.resolve();
 };
 
 export const signInWithEmail = async (email: string, password: string) => {
-  return signInWithEmailAndPassword(auth, email, password);
+  console.log("Sign in attempted for:", email);
+  return Promise.resolve();
 };
 
 export const signInWithGoogle = async () => {
-    const provider = new GoogleAuthProvider();
-    const result = await signInWithPopup(auth, provider);
-    const user = result.user;
-
-    // Create or update user profile in Firestore
-    const userRef = doc(firestore, 'users', user.uid);
-    await setDoc(userRef, {
-        uid: user.uid,
-        email: user.email,
-        username: user.displayName,
-        name: user.displayName,
-        avatar: user.photoURL,
-    }, { merge: true });
-
-    return result;
+    console.log("Google sign in attempted.");
+    return Promise.resolve();
 };
 
 export const logout = async () => {
-  return signOut(auth);
+  console.log("Logout attempted.");
+  return Promise.resolve();
 };

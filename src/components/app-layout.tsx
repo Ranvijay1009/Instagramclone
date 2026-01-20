@@ -4,39 +4,15 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { Sidebar } from "./layout/sidebar";
 import { MobileBottomNav } from "./layout/mobile-bottom-nav";
 import { AppHeader } from "./layout/app-header";
-import { usePathname, useRouter } from "next/navigation";
-import { useUser } from "@/firebase";
-import { useEffect } from "react";
-import { Skeleton } from "./ui/skeleton";
+import { usePathname } from "next/navigation";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const pathname = usePathname();
-  const router = useRouter();
-  const { user, loading } = useUser();
-
   const isAuthPage = pathname === "/login" || pathname === "/signup";
-
-  useEffect(() => {
-    if (loading) return;
-
-    if (!user && !isAuthPage) {
-      router.push("/login");
-    } else if (user && isAuthPage) {
-      router.push("/");
-    }
-  }, [user, loading, isAuthPage, router]);
 
   if (isAuthPage) {
     return <div className="bg-background">{children}</div>;
-  }
-  
-  if (loading || !user) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-      </div>
-    );
   }
 
   if (isDesktop) {

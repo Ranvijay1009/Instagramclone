@@ -1,29 +1,15 @@
 "use client";
 
 import { getProfileData } from "@/lib/data";
-import { notFound, useParams, useRouter } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Grid3x3, Clapperboard, Contact, Settings, Sun, Moon } from "lucide-react";
-import { useUser } from "@/firebase";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { useTheme } from "@/components/theme-provider";
-import { logout } from "@/firebase/auth";
-import { Separator } from "@/components/ui/separator";
+import { Grid3x3, Clapperboard, Contact } from "lucide-react";
 
 export default function ProfilePage() {
   const params = useParams();
-  const router = useRouter();
-  const { user: currentUser } = useUser();
-  const { setTheme } = useTheme();
   const username = params.username as string;
   const data = getProfileData(username);
 
@@ -32,13 +18,6 @@ export default function ProfilePage() {
   }
 
   const { user, postsCount, followersCount, followingCount, bio, highlights, userPosts } = data;
-
-  const isCurrentUserProfile = currentUser?.displayName === username;
-
-  const handleLogout = async () => {
-    await logout();
-    router.push('/login');
-  };
 
   return (
     <div className="max-w-4xl mx-auto">
@@ -53,49 +32,10 @@ export default function ProfilePage() {
           <div className="flex items-center gap-4">
             <h2 className="text-2xl font-light">{user.username}</h2>
             <div className="flex gap-2">
-                {isCurrentUserProfile ? (
-                  <>
-                    <Button size="sm" variant="secondary">Edit Profile</Button>
-                    <Sheet>
-                      <SheetTrigger asChild>
-                        <Button size="icon" variant="ghost">
-                          <Settings />
-                        </Button>
-                      </SheetTrigger>
-                      <SheetContent>
-                        <SheetHeader>
-                          <SheetTitle>Settings</SheetTitle>
-                        </SheetHeader>
-                        <div className="py-4 space-y-1">
-                            <div className="px-2 py-1.5 text-sm font-semibold">Theme</div>
-                            <Button variant="ghost" className="w-full justify-start" onClick={() => setTheme("light")}>
-                                <Sun className="mr-2 h-4 w-4" />
-                                <span>Light</span>
-                            </Button>
-                            <Button variant="ghost" className="w-full justify-start" onClick={() => setTheme("dark")}>
-                                <Moon className="mr-2 h-4 w-4" />
-                                <span>Dark</span>
-                            </Button>
-                            <Button variant="ghost" className="w-full justify-start" onClick={() => setTheme("system")}>
-                                <Settings className="mr-2 h-4 w-4" />
-                                <span>System</span>
-                            </Button>
-                            <Separator className="my-2" />
-                            <Button variant="outline" className="w-full" onClick={handleLogout}>
-                              Log Out
-                            </Button>
-                        </div>
-                      </SheetContent>
-                    </Sheet>
-                  </>
-                ) : (
-                  <>
-                    <Button size="sm">Follow</Button>
-                    <Button size="sm" variant="secondary">
-                      Message
-                    </Button>
-                  </>
-                )}
+                <Button size="sm">Follow</Button>
+                <Button size="sm" variant="secondary">
+                  Message
+                </Button>
             </div>
           </div>
           <div className="flex gap-6 text-sm">
