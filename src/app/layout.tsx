@@ -3,6 +3,7 @@ import { AppLayout } from "@/components/app-layout";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
+import { FirebaseClientProvider } from "@/firebase/client-provider";
 
 export const metadata: Metadata = {
   title: "InstaClone UI",
@@ -35,7 +36,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <AppLayout>{children}</AppLayout>
+          <FirebaseClientProvider>
+            <AppLayout>{children}</AppLayout>
+          </FirebaseClientProvider>
           <Toaster />
         </ThemeProvider>
       </body>

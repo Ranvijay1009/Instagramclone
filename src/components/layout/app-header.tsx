@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import { NotificationSheet } from "../notification-sheet";
 import { CreateDialog } from "../create-dialog";
-import { ThemeSwitch } from "../theme-switch";
 
 export function AppHeader() {
   return (
@@ -16,7 +15,6 @@ export function AppHeader() {
           <span className="sr-only">Home</span>
         </Link>
         <div className="flex items-center gap-1">
-          <ThemeSwitch />
           <CreateDialog>
             <Button variant="ghost" size="icon">
               <PlusSquare className="h-6 w-6" />

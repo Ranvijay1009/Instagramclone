@@ -25,6 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ThemeToggle } from "../theme-toggle";
+import { useUser } from "@/firebase";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -35,7 +36,8 @@ const navLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const profileHref = `/profile/user1`;
+  const { user } = useUser();
+  const profileHref = user?.displayName ? `/profile/${user.displayName}` : '/login';
   const profileIsActive = pathname === profileHref;
 
   const mainNav = navLinks.map(({ name, href, icon: Icon }) => {
@@ -103,8 +105,8 @@ export function Sidebar() {
                   )}
                   >
                       <Avatar className="h-6 w-6">
-                          <AvatarImage src={"https://picsum.photos/seed/my-user/100/100"} />
-                          <AvatarFallback>U</AvatarFallback>
+                          <AvatarImage src={user?.photoURL ?? undefined} />
+                          <AvatarFallback>{user?.displayName?.[0].toUpperCase() ?? 'U'}</AvatarFallback>
                       </Avatar>
                       <span className="hidden lg:inline">Profile</span>
                   </div>
