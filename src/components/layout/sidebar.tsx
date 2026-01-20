@@ -6,7 +6,7 @@ import {
   Send,
   Heart,
   PlusSquare,
-  User,
+  LogOut,
   Menu,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -19,9 +19,12 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { ThemeToggle } from "../theme-toggle";
 import { NotificationSheet } from "../notification-sheet";
+import { useUser } from "@/firebase";
+import { logout } from "@/firebase/auth";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -32,6 +35,11 @@ const navLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { user } = useUser();
+
+  const handleLogout = async () => {
+    await logout();
+  };
 
   const mainNav = navLinks.map(({ name, href, icon: Icon }) => {
     const isActive = pathname === href;
@@ -78,7 +86,7 @@ export function Sidebar() {
                 <PlusSquare className="h-6 w-6" />
                 <span className="hidden lg:inline">Create</span>
             </div>
-            <Link href="/profile/alex">
+            <Link href={`/profile/${user?.displayName || 'user'}`}>
                 <div
                 className={cn(
                     "flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors",
@@ -86,8 +94,8 @@ export function Sidebar() {
                 )}
                 >
                     <Avatar className="h-6 w-6">
-                        <AvatarImage src="https://picsum.photos/seed/user1/100/100" />
-                        <AvatarFallback>A</AvatarFallback>
+                        <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/user1/100/100"} />
+                        <AvatarFallback>{user?.displayName?.[0] || 'U'}</AvatarFallback>
                     </Avatar>
                     <span className="hidden lg:inline">Profile</span>
                 </div>
@@ -103,7 +111,11 @@ export function Sidebar() {
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" className="w-56">
               <ThemeToggle />
-              <DropdownMenuItem>Log out</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={handleLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                Log out
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

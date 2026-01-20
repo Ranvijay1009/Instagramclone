@@ -63,120 +63,49 @@ export type Conversation = {
     messages: Message[];
 }
 
-const users: User[] = [
-  { id: '1', username: 'alex', name: 'Alex Johnson', avatar: PlaceHolderImages.find(p => p.id === 'user1')?.imageUrl || '' },
-  { id: '2', username: 'maria', name: 'Maria Garcia', avatar: PlaceHolderImages.find(p => p.id === 'user2')?.imageUrl || '' },
-  { id: '3', username: 'charlie', name: 'Charlie Brown', avatar: PlaceHolderImages.find(p => p.id === 'user3')?.imageUrl || '' },
-  { id: '4', username: 'sophia', name: 'Sophia Loren', avatar: PlaceHolderImages.find(p => p.id === 'user4')?.imageUrl || '' },
-  { id: '5', username: 'liam', name: 'Liam Smith', avatar: PlaceHolderImages.find(p => p.id === 'user5')?.imageUrl || '' },
-  { id: '6', username: 'emily', name: 'Emily White', avatar: PlaceHolderImages.find(p => p.id === 'user6')?.imageUrl || '' },
-  { id: '7', username: 'noah', name: 'Noah Miller', avatar: PlaceHolderImages.find(p => p.id === 'user7')?.imageUrl || '' },
-  { id: '8', username: 'olivia', name: 'Olivia Davis', avatar: PlaceHolderImages.find(p => p.id === 'user8')?.imageUrl || '' },
-];
+const users: User[] = Array.from({ length: 20 }, (_, i) => ({
+  id: (i + 1).toString(),
+  username: `user${i + 1}`,
+  name: `User ${i + 1}`,
+  avatar: PlaceHolderImages.find(p => p.id === `user${i + 1}`)?.imageUrl || `https://picsum.photos/seed/user${i + 1}/100/100`,
+}));
 
-const posts: Post[] = [
-  {
-    id: 'p1',
-    user: users[1],
-    mediaUrl: PlaceHolderImages.find(p => p.id === 'post1')?.imageUrl || '',
-    mediaType: 'image',
-    likes: 1245,
-    commentsCount: 87,
-    caption: 'Chasing waterfalls and dreams. What an incredible view!',
-    createdAt: '2h ago',
-    isLiked: false,
-    isBookmarked: false,
-  },
-  {
-    id: 'p2',
-    user: users[2],
-    mediaUrl: PlaceHolderImages.find(p => p.id === 'post2')?.imageUrl || '',
-    mediaType: 'image',
-    likes: 432,
-    commentsCount: 12,
-    caption: 'City lights and late nights. There’s something magical about this place.',
-    createdAt: '5h ago',
-    isLiked: true,
-    isBookmarked: false,
-  },
-  {
-    id: 'p3',
-    user: users[3],
-    mediaUrl: PlaceHolderImages.find(p => p.id === 'post3')?.imageUrl || '',
-    mediaType: 'image',
-    likes: 876,
-    commentsCount: 34,
-    caption: 'Ocean breeze, salty hair, and endless horizons.',
-    createdAt: '1d ago',
-    isLiked: false,
-    isBookmarked: true,
-  },
-  {
-    id: 'p4',
-    user: users[0],
-    mediaUrl: PlaceHolderImages.find(p => p.id === 'post4')?.imageUrl || '',
-    mediaType: 'image',
-    likes: 302,
-    commentsCount: 21,
-    caption: 'Lost in the woods, found my soul.',
-    createdAt: '2d ago',
-    isLiked: false,
-    isBookmarked: false,
-  },
-   {
-    id: 'p5',
-    user: users[4],
-    mediaUrl: PlaceHolderImages.find(p => p.id === 'post5')?.imageUrl || '',
-    mediaType: 'image',
-    likes: 2398,
-    commentsCount: 212,
-    caption: 'Good food, good mood. This was absolutely delicious!',
-    createdAt: '3d ago',
-    isLiked: true,
-    isBookmarked: true,
-  },
-];
 
-const stories: Story[] = [
-  { id: 's1', user: users[0], mediaUrl: PlaceHolderImages.find(p => p.id === 'story1')?.imageUrl || '', viewed: false },
-  { id: 's2', user: users[1], mediaUrl: PlaceHolderImages.find(p => p.id === 'story2')?.imageUrl || '', viewed: false },
-  { id: 's3', user: users[2], mediaUrl: PlaceHolderImages.find(p => p.id === 'story3')?.imageUrl || '', viewed: false },
-  { id: 's4', user: users[3], mediaUrl: PlaceHolderImages.find(p => p.id === 'story4')?.imageUrl || '', viewed: true },
-  { id: 's5', user: users[4], mediaUrl: PlaceHolderImages.find(p => p.id === 'story1')?.imageUrl || '', viewed: true },
-  { id: 's6', user: users[5], mediaUrl: PlaceHolderImages.find(p => p.id === 'story2')?.imageUrl || '', viewed: true },
-  { id: 's7', user: users[6], mediaUrl: PlaceHolderImages.find(p => p.id === 'story3')?.imageUrl || '', viewed: true },
-  { id: 's8', user: users[7], mediaUrl: PlaceHolderImages.find(p => p.id === 'story4')?.imageUrl || '', viewed: true },
-];
+const posts: Post[] = Array.from({ length: 100 }, (_, i) => {
+    const user = users[i % users.length];
+    return {
+        id: `p${i + 1}`,
+        user,
+        mediaUrl: `https://picsum.photos/seed/post${i + 1}/600/600`,
+        mediaType: 'image',
+        likes: Math.floor(Math.random() * 5000),
+        commentsCount: Math.floor(Math.random() * 200),
+        caption: `This is post number ${i + 1}. What a great day! #post`,
+        createdAt: `${Math.floor(Math.random() * 23) + 1}h ago`,
+        isLiked: Math.random() > 0.5,
+        isBookmarked: Math.random() > 0.5,
+    }
+});
 
-const reels: Reel[] = [
-  {
-    id: 'r1',
-    user: users[4],
-    mediaUrl: PlaceHolderImages.find(p => p.id === 'story1')?.imageUrl || '',
-    caption: 'The best dance moves! 🕺',
-    likes: 12845,
-    commentsCount: 342,
-    song: 'Upbeat Funk - The Groovers',
-  },
-  {
-    id: 'r2',
-    user: users[5],
-    mediaUrl: PlaceHolderImages.find(p => p.id === 'story2')?.imageUrl || '',
-    caption: 'Cooking up a storm 🍳 #chef',
-    likes: 23489,
-    commentsCount: 1209,
-    song: 'Chill Lo-fi Beat - Study Vibes',
-  },
-  {
-    id: 'r3',
-    user: users[6],
-    mediaUrl: PlaceHolderImages.find(p => p.id === 'story3')?.imageUrl || '',
-    caption: 'Skateboarding tricks! 🛹',
-    likes: 9845,
-    commentsCount: 543,
-    song: 'Indie Rock Anthem - The Misfits',
-  },
-];
+const stories: Story[] = users.slice(0, 15).map((user, i) => ({
+  id: `s${i + 1}`,
+  user,
+  mediaUrl: `https://picsum.photos/seed/story${i + 1}/1080/1920`,
+  viewed: Math.random() > 0.5,
+}));
+
+const reels: Reel[] = Array.from({ length: 60 }, (_, i) => {
+    const user = users[i % users.length];
+    return {
+        id: `r${i + 1}`,
+        user,
+        mediaUrl: `https://picsum.photos/seed/reel${i + 1}/480/854`,
+        caption: `Reel #${i + 1}! Check this out.`,
+        likes: Math.floor(Math.random() * 20000),
+        commentsCount: Math.floor(Math.random() * 1000),
+        song: `Some Cool Song - Artist ${i % 10}`,
+    }
+});
 
 const notifications: Notification[] = [
     {
@@ -327,12 +256,11 @@ export function getProfileData(username: string) {
     const user = getUser(username);
     if (!user) return null;
 
-    const allPostsWithDuplicates = posts.filter(p => p.user.username === username).concat(posts.slice(0, 5-posts.filter(p => p.user.username === username).length));
-    const userPosts = [...new Map(allPostsWithDuplicates.map(item => [item.id, item])).values()];
+    const userPosts = posts.filter(p => p.user.username === username);
 
     return {
         user,
-        postsCount: 134,
+        postsCount: userPosts.length,
         followersCount: '1.2M',
         followingCount: 345,
         bio: "Photographer & a wanderer 📸\nCapturing moments, creating memories ✨\n📍 Earth",

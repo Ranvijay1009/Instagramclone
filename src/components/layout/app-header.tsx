@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Heart, Send, PlusSquare } from "lucide-react";
+import { Send, PlusSquare } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
 import { NotificationSheet } from "../notification-sheet";
+import { ThemeSwitch } from "../theme-switch";
 
 export function AppHeader() {
   return (
@@ -13,14 +14,15 @@ export function AppHeader() {
           <Logo />
           <span className="sr-only">Home</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+          <ThemeSwitch />
           <Button variant="ghost" size="icon">
             <PlusSquare className="h-6 w-6" />
             <span className="sr-only">Create Post</span>
           </Button>
           <NotificationSheet>
             <Button variant="ghost" size="icon">
-                <Heart className="h-6 w-6" />
+                <Send className="h-6 w-6" />
                 <span className="sr-only">Notifications</span>
             </Button>
           </NotificationSheet>

@@ -5,16 +5,18 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { href: "/", icon: Home },
-  { href: "/search", icon: Search },
-  { href: "/reels", icon: Clapperboard },
-  { href: "/profile/alex", icon: User },
-];
+import { useUser } from "@/firebase";
 
 export function MobileBottomNav() {
   const pathname = usePathname();
+  const { user } = useUser();
+
+  const navLinks = [
+    { href: "/", icon: Home },
+    { href: "/search", icon: Search },
+    { href: "/reels", icon: Clapperboard },
+    { href: `/profile/${user?.displayName || 'user'}`, icon: User },
+  ];
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 h-16 bg-background border-t z-40">
@@ -25,8 +27,8 @@ export function MobileBottomNav() {
             return (
                  <Link href={href} key={href}>
                     <Avatar className={cn("h-7 w-7", isActive && "ring-2 ring-primary")}>
-                        <AvatarImage src="https://picsum.photos/seed/user1/100/100" />
-                        <AvatarFallback>A</AvatarFallback>
+                        <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/user1/100/100"} />
+                        <AvatarFallback>{user?.displayName?.[0] || 'U'}</AvatarFallback>
                     </Avatar>
                     <span className="sr-only">Profile</span>
                  </Link>
