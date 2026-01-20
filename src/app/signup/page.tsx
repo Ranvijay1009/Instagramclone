@@ -5,67 +5,26 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-import { signUpWithEmail, signInWithGoogle } from "@/firebase/auth";
-import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 export default function SignUpPage() {
   const router = useRouter();
-  const { toast } = useToast();
-  const [email, setEmail] = useState("");
-  const [fullName, setFullName] = useState("");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
-
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.length < 6) {
-      setError("Password should be at least 6 characters");
-      toast({
-        variant: "destructive",
-        title: "Sign Up Failed",
-        description: "Password should be at least 6 characters.",
-      });
-      return;
-    }
     setLoading(true);
-    setError(null);
-    try {
-      // The `displayName` in firebase auth will be the username
-      await signUpWithEmail(email, password, username);
-      // AppLayout will handle redirect
-    } catch (error: any) {
-      setError(error.message);
-      toast({
-        variant: "destructive",
-        title: "Sign Up Failed",
-        description: error.message,
-      });
-    } finally {
-      setLoading(false);
-    }
+    setTimeout(() => {
+      router.push("/");
+    }, 500);
   };
 
   const handleGoogleSignIn = async () => {
     setGoogleLoading(true);
-    setError(null);
-    try {
-      await signInWithGoogle();
-      // AppLayout will handle redirect
-    } catch (error: any) {
-       setError(error.message);
-       toast({
-        variant: "destructive",
-        title: "Google Sign-In Failed",
-        description: error.message,
-      });
-    } finally {
-      setGoogleLoading(false);
-    }
+    setTimeout(() => {
+      router.push("/");
+    }, 500);
   }
 
   return (
@@ -94,30 +53,22 @@ export default function SignUpPage() {
                     placeholder="Email"
                     type="email"
                     className="bg-secondary border-border"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
                     required
                 />
                 <Input
                     placeholder="Full Name"
                     className="bg-secondary border-border"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
                     required
                 />
                  <Input
                     placeholder="Username"
                     className="bg-secondary border-border"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
                     required
                 />
                 <Input
                     type="password"
                     placeholder="Password"
                     className="bg-secondary border-border"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
                     required
                 />
                 <Button type="submit" disabled={loading || googleLoading} className="w-full !mt-4">

@@ -1,42 +1,24 @@
 "use client";
 
 import { getProfileData } from "@/lib/data";
-import { notFound, useParams, useRouter } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Grid3x3, Clapperboard, Contact, Settings } from "lucide-react";
-import { useUser } from "@/firebase";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { logout } from "@/firebase/auth";
+import { Grid3x3, Clapperboard, Contact } from "lucide-react";
 
 export default function ProfilePage() {
   const params = useParams();
   const username = params.username as string;
-  const router = useRouter();
-  const { user } = useUser();
   const data = getProfileData(username);
 
   if (!data) {
     notFound();
   }
   
-  const isOwner = user?.displayName === username;
-
-  const handleLogout = async () => {
-    await logout();
-    router.push("/login");
-  };
+  // Since auth is removed, we can simulate being the owner for UI purposes
+  const isOwner = username === 'user1';
 
   const { user: profileUser, postsCount, followersCount, followingCount, bio, highlights, userPosts } = data;
 
@@ -45,7 +27,7 @@ export default function ProfilePage() {
       <header className="flex flex-col md:flex-row gap-8 p-4 md:p-0">
         <div className="flex-shrink-0 mx-auto md:mx-0">
           <Avatar className="w-24 h-24 md:w-36 md:h-36 border-4 border-background ring-2 ring-muted">
-            <AvatarImage src={isOwner ? user?.photoURL ?? profileUser.avatar : profileUser.avatar} />
+            <AvatarImage src={profileUser.avatar} />
             <AvatarFallback>{profileUser.username.slice(0, 2)}</AvatarFallback>
           </Avatar>
         </div>
@@ -56,23 +38,7 @@ export default function ProfilePage() {
                 {isOwner ? (
                   <>
                     <Button size="sm" variant="secondary">Edit Profile</Button>
-                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button size="icon" variant="ghost">
-                          <Settings />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent className="w-56">
-                        <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-                        <DropdownMenuGroup>
-                          <ThemeToggle />
-                        </DropdownMenuGroup>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onSelect={handleLogout}>
-                          Log Out
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <Button size="sm" variant="secondary">View Archive</Button>
                   </>
                 ) : (
                   <>

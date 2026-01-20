@@ -5,57 +5,30 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-import { signInWithEmail, signInWithGoogle } from "@/firebase/auth";
-import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { toast } = useToast();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
-
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError(null);
-    try {
-      await signInWithEmail(email, password);
-      // AppLayout will handle redirect
-    } catch (error: any) {
-      setError(error.message);
-      toast({
-        variant: "destructive",
-        title: "Login Failed",
-        description: error.message,
-      });
-    } finally {
-      setLoading(false);
-    }
+    // Simulate a network request
+    setTimeout(() => {
+      router.push("/");
+    }, 500);
   };
 
-  const handleGoogleSignIn = async () => {
+  const handleGoogleSignIn = () => {
     setGoogleLoading(true);
-    setError(null);
-    try {
-      await signInWithGoogle();
-      // AppLayout will handle redirect
-    } catch (error: any) {
-       setError(error.message);
-       toast({
-        variant: "destructive",
-        title: "Google Sign-In Failed",
-        description: error.message,
-      });
-    } finally {
-      setGoogleLoading(false);
-    }
+    // Simulate a network request
+    setTimeout(() => {
+      router.push("/");
+    }, 500);
   }
-  
+
   return (
     <div className="flex flex-col items-center justify-center w-full min-h-screen p-4 bg-background">
       <div className="w-full max-w-sm">
@@ -67,16 +40,12 @@ export default function LoginPage() {
                 placeholder="Email"
                 type="email"
                 className="bg-secondary border-border"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
                 required
               />
               <Input
                 type="password"
                 placeholder="Password"
                 className="bg-secondary border-border"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
                 required
               />
               <Button type="submit" disabled={loading || googleLoading} className="w-full !mt-4">
