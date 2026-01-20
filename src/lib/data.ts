@@ -327,6 +327,9 @@ export function getProfileData(username: string) {
     const user = getUser(username);
     if (!user) return null;
 
+    const allPostsWithDuplicates = posts.filter(p => p.user.username === username).concat(posts.slice(0, 5-posts.filter(p => p.user.username === username).length));
+    const userPosts = [...new Map(allPostsWithDuplicates.map(item => [item.id, item])).values()];
+
     return {
         user,
         postsCount: 134,
@@ -339,6 +342,6 @@ export function getProfileData(username: string) {
             { id: 'h3', title: 'Pets', cover: PlaceHolderImages.find(p => p.id === 'highlight3')?.imageUrl || '' },
             { id: 'h4', title: 'Fitness', cover: PlaceHolderImages.find(p => p.id === 'highlight4')?.imageUrl || '' },
         ],
-        userPosts: posts.filter(p => p.user.username === username).concat(posts.slice(0, 5-posts.filter(p => p.user.username === username).length)).map(p => ({id: p.id, mediaUrl: p.mediaUrl})),
+        userPosts: userPosts.map(p => ({id: p.id, mediaUrl: p.mediaUrl})),
     }
 }
