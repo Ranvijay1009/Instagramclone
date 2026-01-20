@@ -10,7 +10,7 @@ import {
   PlusSquare,
   Menu,
 } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "@/components/logo";
@@ -20,13 +20,10 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { ThemeToggle } from "../theme-toggle";
 import { NotificationSheet } from "../notification-sheet";
 import { CreateDialog } from "../create-dialog";
-import { useUser } from "@/firebase/auth/use-user";
-import { logout } from "@/firebase/auth";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -37,13 +34,6 @@ const navLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
-  const router = useRouter();
-  const { user } = useUser();
-
-  const handleLogout = async () => {
-    await logout();
-    router.push("/login");
-  };
 
   const mainNav = navLinks.map(({ name, href, icon: Icon }) => {
     const isActive = pathname === href;
@@ -62,7 +52,7 @@ export function Sidebar() {
     );
   });
   
-  const profileIsActive = user?.displayName && pathname.startsWith(`/profile/${user.displayName}`);
+  const profileIsActive = pathname.startsWith(`/profile/`);
 
   return (
     <aside className="fixed left-0 top-0 h-full w-20 lg:w-64 border-r z-50 bg-background transition-all duration-300 ease-in-out">
@@ -92,8 +82,7 @@ export function Sidebar() {
                     <span className="hidden lg:inline">Create</span>
                 </div>
             </CreateDialog>
-            {user && user.displayName && (
-              <Link href={`/profile/${user.displayName}`}>
+              <Link href={`/profile/user1`}>
                   <div
                   className={cn(
                       "flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors",
@@ -101,13 +90,12 @@ export function Sidebar() {
                   )}
                   >
                       <Avatar className="h-6 w-6">
-                          <AvatarImage src={user.photoURL || undefined} />
-                          <AvatarFallback>{user.displayName?.[0] || 'U'}</AvatarFallback>
+                          <AvatarImage src="https://picsum.photos/seed/myuser/100/100" />
+                          <AvatarFallback>U</AvatarFallback>
                       </Avatar>
                       <span className="hidden lg:inline">Profile</span>
                   </div>
               </Link>
-            )}
         </nav>
         <div className="p-3">
           <DropdownMenu>
@@ -119,10 +107,6 @@ export function Sidebar() {
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" className="w-56">
               <ThemeToggle />
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout}>
-                Log out
-              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
