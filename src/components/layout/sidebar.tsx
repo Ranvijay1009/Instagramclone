@@ -24,6 +24,7 @@ import {
 import { ThemeToggle } from "../theme-toggle";
 import { NotificationSheet } from "../notification-sheet";
 import { CreateDialog } from "../create-dialog";
+import { useUser } from "@/firebase";
 
 const navLinks = [
   { name: "Home", href: "/", icon: Home },
@@ -34,6 +35,7 @@ const navLinks = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { user } = useUser();
 
   const mainNav = navLinks.map(({ name, href, icon: Icon }) => {
     const isActive = pathname === href;
@@ -52,7 +54,7 @@ export function Sidebar() {
     );
   });
   
-  const profileIsActive = pathname.startsWith(`/profile/`);
+  const profileIsActive = user && pathname.startsWith(`/profile/${user.displayName}`);
 
   return (
     <aside className="fixed left-0 top-0 h-full w-20 lg:w-64 border-r z-50 bg-background transition-all duration-300 ease-in-out">
@@ -82,7 +84,7 @@ export function Sidebar() {
                     <span className="hidden lg:inline">Create</span>
                 </div>
             </CreateDialog>
-              <Link href={`/profile/user1`}>
+              <Link href={user ? `/profile/${user.displayName}` : '/login'}>
                   <div
                   className={cn(
                       "flex items-center gap-4 p-3 rounded-lg hover:bg-secondary transition-colors",
@@ -90,8 +92,8 @@ export function Sidebar() {
                   )}
                   >
                       <Avatar className="h-6 w-6">
-                          <AvatarImage src="https://picsum.photos/seed/myuser/100/100" />
-                          <AvatarFallback>U</AvatarFallback>
+                          <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/myuser/100/100"} />
+                          <AvatarFallback>{user?.displayName?.[0].toUpperCase()}</AvatarFallback>
                       </Avatar>
                       <span className="hidden lg:inline">Profile</span>
                   </div>
